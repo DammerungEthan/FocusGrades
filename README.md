@@ -1,71 +1,87 @@
 # Focus Grades
 
-Focus Grades ayuda a registrar calificaciones por asignatura, ver el promedio acumulado y saber qué nota necesitas para aprobar. También incluye simulaciones, temas claro y oscuro, respaldos, exportación CSV, informes y comprobación de versiones publicadas en GitHub.
+<p align="center">
+  <img src="assets/focus-grades-icon.png" alt="Icono de Focus Grades" width="112" />
+</p>
 
-Creada por **DammerungEthan** · [Código fuente](https://github.com/DammerungEthan/FocusGrades) · Licencia [MIT](LICENSE).
+Focus Grades es una aplicación móvil para registrar calificaciones por asignatura, consultar el promedio acumulado y calcular qué nota necesitas para aprobar.
+
+[Funciones](#funciones) · [Instalación](#instalación) · [Respaldos y migración a v2](#respaldos-y-migración-a-v2) · [Compilar APK localmente](#compilar-apk-localmente) · [Licencia](#licencia)
+
+## Funciones
+
+- Registra asignaturas y evaluaciones con su nota y porcentaje.
+- Elige una escala de 0–5, 0–10 o 0–100 y configura la nota mínima para aprobar.
+- Consulta el promedio acumulado, el porcentaje evaluado y pendiente, la nota necesaria y el estado de la meta.
+- Simula una evaluación sin modificar las notas guardadas.
+- Personaliza el tema, el color de acento y la precisión decimal.
+- Exporta y restaura respaldos JSON, comparte las notas en CSV y genera informes de texto.
+- Consulta actualizaciones publicadas en GitHub y agrega materias de demostración.
 
 ## Tecnologías
 
-- React Native y Expo SDK 58
-- JavaScript
-- AsyncStorage para guardar los datos localmente
+React Native, Expo SDK 58 y JavaScript. Los datos se guardan localmente con AsyncStorage.
 
-## Preparar y probar
+## Instalación
 
-Necesitas Node.js y npm. Instala las dependencias desde esta carpeta:
+Necesitas Node.js y npm. Para trabajar desde una copia local, clona el repositorio e instala las dependencias.
 
 ```sh
-npm install
+git clone https://github.com/DammerungEthan/FocusGrades.git
+cd FocusGrades
+npm ci
 ```
 
-Para abrir el proyecto con Expo Go:
+Inicia Expo desde la raíz del proyecto.
 
 ```sh
 npx expo start
 ```
 
-Escanea el QR desde Expo Go en Android. Si la red local no conecta, prueba `npx expo start --tunnel`. La terminal debe permanecer abierta mientras desarrollas.
-
-## Funciones
-
-- Registra asignaturas y evaluaciones con su nota y porcentaje.
-- Selecciona una escala de 0–5, 0–10 o 0–100 y configura la nota mínima para aprobar.
-- Consulta en cada materia el promedio acumulado, el porcentaje evaluado y pendiente, la nota que necesitas y el estado de la meta.
-- Simula una evaluación sin guardarla en tus notas reales.
-- Elige tema claro u oscuro, color de acento, precisión decimal y búsqueda automática de actualizaciones.
-- Exporta o restaura un respaldo JSON, comparte las notas como CSV o genera un informe de texto.
-- Agrega materias de demostración o borra los datos con confirmación.
+Escanea el código QR con Expo Go en Android, si tu versión de Expo Go es compatible con el SDK del proyecto. Mantén la terminal abierta durante el desarrollo. Si la conexión por red local falla, prueba `npx expo start --tunnel`.
 
 ## Respaldos y migración a v2
 
-Las materias y notas se guardan en el dispositivo. Antes de desinstalar la versión anterior, abre **Configuración → Copia de seguridad → Exportar JSON** y guarda el archivo fuera del teléfono.
+Antes de desinstalar la versión anterior, abre **Configuración → Copia de seguridad → Exportar JSON** y guarda el archivo fuera del teléfono.
 
-La versión 2.0.0 usa una clave de firma nueva. Android puede impedir instalarla encima de una versión anterior firmada con otra clave. Para migrar, exporta primero el JSON, desinstala la versión antigua si Android lo solicita, instala la v2 y usa **Configuración → Copia de seguridad → Restaurar JSON**. La restauración reemplaza los datos locales actuales.
+La versión 2.0.0 usa una clave de firma nueva. Si Android impide instalarla sobre la versión anterior:
 
-En las notas del primer Release v2, incluye un aviso visible: “Antes de instalar v2, exporta una copia JSON desde la app anterior. Si Android no permite actualizarla, desinstálala, instala v2 y restaura la copia desde Configuración”.
+1. Comprueba que tienes el respaldo JSON guardado.
+2. Desinstala la versión anterior e instala la v2.
+3. Abre **Configuración → Copia de seguridad → Restaurar JSON** y selecciona el archivo.
 
-Las futuras actualizaciones deben conservar el identificador `com.dammerungethan.focusgrades` y firmarse con el mismo keystore de v2. No cambies, regeneres ni compartas ese keystore; conserva una copia segura.
+La restauración reemplaza los datos locales actuales. Para las siguientes actualizaciones, conserva el identificador `com.dammerungethan.focusgrades` y el mismo certificado de firma de v2.
 
 ## Compilar APK localmente
 
-La compilación se hace en el PC con Android SDK, Java y las dependencias instaladas. No usa EAS Build. Ejecuta:
+Necesitas Android SDK, Java y las dependencias del proyecto. La compilación de publicación también requiere la configuración privada `android/keystore.properties` y su keystore. El archivo Gradle exige esa configuración incluso al evaluar otras tareas de compilación.
+
+Desde la raíz, en un entorno compatible con Bash:
 
 ```sh
 npm run build:android:local
 ```
 
-La primera compilación puede descargar Gradle y componentes del SDK. El script deja el APK en `dist/Focus-Grades-v2.0.0.apk`. La versión actual es `2.0.0` y el `versionCode` es `4`; ambos deben aumentar en las siguientes versiones.
+El script usa `JAVA_HOME` y `ANDROID_HOME` si están definidos. De lo contrario, busca Java y el SDK en las rutas predeterminadas de Android Studio bajo `$HOME/Android`. La primera compilación puede descargar Gradle y componentes del SDK.
 
-## Publicar en GitHub
+El APK se guarda en `dist/Focus-Grades-v2.0.0.apk` para la versión 2.0.0. El nombre se genera a partir de la versión de `app.json`.
 
-Sube el código fuente y el README al repositorio. No subas `node_modules/`, `.expo/`, `.gradle-local/`, `dist/`, `android/app/release.keystore` ni `android/keystore.properties`; esos elementos están ignorados por Git.
+### Privacidad de la firma
 
-Para publicar el APK, crea un **Release** en GitHub con una etiqueta como `v2.0.0`, añade las notas de cambios y adjunta el archivo de `dist/` como binario. La app consulta los Releases públicos, muestra la versión y las notas, y abre la descarga; Android solicita confirmar la instalación. Las actualizaciones conservan los datos mientras se mantengan el mismo paquete y la firma v2.
+Mantén el keystore y sus contraseñas en privado. `android/app/release.keystore` y `android/keystore.properties` están ignorados por Git. Conserva una copia segura del keystore de publicación y evita regenerarlo para las actualizaciones de v2.
 
-## Cambiar la versión
+## Publicar una versión
 
-En cada publicación nueva, aumenta la versión en `app.json`, `package.json`, `package-lock.json` y `android/app/build.gradle`. Aumenta también `versionCode` en `app.json` y `android/app/build.gradle`. Después compila, crea el Release con una etiqueta que coincida y adjunta un único APK.
+1. Actualiza la versión en `app.json`, `package.json`, `package-lock.json` y `android/app/build.gradle`. Incrementa también `versionCode` en `app.json` y `android/app/build.gradle`.
+2. Compila el APK con la firma de publicación.
+3. Crea un Release en GitHub con una etiqueta que coincida con la versión, por ejemplo `v2.0.0`, añade las notas y adjunta el APK.
 
-## Privacidad de la firma
+En las notas del primer Release de v2, advierte que los usuarios deben exportar su respaldo JSON antes de desinstalar la versión anterior. La app consulta los Releases públicos y abre la descarga del APK; Android solicita confirmar la instalación.
 
-El keystore de publicación se encuentra localmente en `android/app/release.keystore`; su configuración está en `android/keystore.properties`. No compartas ni subas estos archivos. Si cambias sus contraseñas, actualiza la configuración local y conserva el mismo certificado de firma para que Android acepte las actualizaciones futuras.
+## Contribuir
+
+Puedes abrir un issue para describir un problema o proponer una mejora. Para cambios de documentación, crea una rama en tu fork, edita el README y abre un pull request explicando qué mejoraste.
+
+## Licencia
+
+[MIT](LICENSE) · Creada por [DammerungEthan](https://github.com/DammerungEthan).
